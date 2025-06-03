@@ -1,0 +1,490 @@
+
+/* ===============================================================
+   1. GLOBAL CONTAINER & BACKGROUND
+   =============================================================== */
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  font-family: "Rubik", "Inter", sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-y: auto;
+  background: none;
+  color: var(--text);
+  transition: color 0.4s ease;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(135deg, var(--grad-start) 0%, var(--grad-mid) 50%, var(--grad-end) 100%);
+  background-size: 400% 400%;
+  animation: gradientMove 25s ease infinite;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ===============================================================
+   2. PALETTE: LIGHT / DARK
+   =============================================================== */
+:root {
+  --grad-start: #ffffff;
+  --grad-mid:   #e8f2ff;
+  --grad-end:   #c6deff;
+
+  --text:      #003366;
+  --bg-card:   #ffffff;
+
+  --primary:       #004aac;
+  --primary-dark:  #003a8a;
+
+  --bubble-user: #ffffff;
+  --bubble-ai:   #f0f7ff;
+}
+
+.dark {
+  --grad-start: #0f1d3d;
+  --grad-mid:   #0a142b;
+  --grad-end:   #050a17;
+
+  --text: #e5ecff;
+  --bg-card: #1b253b;
+
+  --primary: #62b5ff;
+  --primary-dark: #4596e6;
+
+  --bubble-user: #2b354a;
+  --bubble-ai: #1d2a3f;
+}
+
+/* ===============================================================
+   3. APP WRAPPER & HEADER
+   =============================================================== */
+.app {
+  width: 100%;
+  max-width: 900px;
+  padding: 24px 20px 60px;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.header   { font-size: 2.4rem; font-weight: 700; margin-bottom: 12px; }
+.subtitle { font-size: 1rem;   margin-bottom: 26px; max-width: 460px; margin-inline: auto; }
+
+/* ===============================================================
+   4. DARK MODE TOGGLE
+   =============================================================== */
+.toggle-mode {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.toggle-mode button {
+  padding: 6px 12px;
+  font-size: 0.9rem;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  background: var(--bg-card);
+  color: var(--text);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+/* ===============================================================
+   5. INPUT FORM + FLAG
+   =============================================================== */
+.input-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin-top: 40px;
+}
+
+.input-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 900px;
+  margin-inline: auto;
+}
+
+.input-field {
+  width: 100%;
+  flex: 1;
+  padding: 14px 20px;
+  font-size: 1rem;
+  border-radius: 30px;
+  border: none;
+  outline: none;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.flag-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.flag-btn img {
+  width: 28px;
+  height: 18px;
+  border-radius: 3px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+/* ===============================================================
+   6. CHAT BUBBLES
+   =============================================================== */
+.chat {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  margin-top: 30px;
+}
+
+.bubble {
+  padding: 13px 18px;
+  border-radius: 25px;
+  max-width: 80%;
+  font-size: 0.95rem;
+  text-align: left;
+  background: var(--bubble-ai);
+  color: var(--text);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  word-wrap: break-word;
+  align-self: flex-start;
+  margin-bottom: 6px;
+}
+
+.user-bubble { align-self: flex-end; background: var(--bubble-user); }
+.loading-bubble {
+  font-style: italic;
+  max-width: 60%;
+  align-self: center;
+}
+.bubble::after { display: none; }
+
+/* ===============================================================
+   7. BUTTONS
+   =============================================================== */
+.wow-button {
+  background: var(--primary);
+  color: #fff;
+  padding: 11px 26px;
+  font-size: 0.95rem;
+  border: none;
+  border-radius: 30px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+.wow-button:hover {
+  background: var(--primary-dark);
+}
+
+.clear-chat-btn {
+  background: transparent;
+  color: var(--primary);
+  border: 2px solid var(--primary);
+  border-radius: 30px;
+  padding: 7px 24px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.clear-chat-btn:hover {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* ===============================================================
+   8. EXPERT DROPDOWN
+   =============================================================== */
+.experts-dropdown {
+  margin-top: 14px;
+}
+.experts-dropdown summary {
+  list-style: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  color: var(--primary);
+  border: 2px solid var(--primary);
+  border-radius: 30px;
+  padding: 7px 18px;
+  transition: background 0.25s ease;
+}
+.experts-dropdown[open] summary {
+  background: var(--primary);
+  color: #fff;
+}
+.experts-dropdown summary::after {
+  content: "▼";
+  font-size: 0.7rem;
+  transition: transform 0.25s;
+}
+.experts-dropdown[open] summary::after {
+  transform: rotate(180deg);
+}
+.experts-dropdown summary::-webkit-details-marker {
+  display: none;
+}
+
+.expert-group {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 12px;
+}
+.expert-card {
+  background: var(--bg-card);
+  padding: 14px 18px;
+  border-left: 3px solid var(--primary);
+  border-radius: 12px;
+  width: 100%;               
+  box-sizing: border-box;
+  text-align: left;
+  opacity: 0.9;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  margin-bottom: 10px;
+}
+.expert-card.mini {
+  font-size: 0.85rem;
+  padding: 10px 14px;
+  border-left-width: 2px;
+  opacity: 0.75;
+}
+.expert-card.mini h5 {
+  margin: 0 0 6px 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* ===============================================================
+   9. TRANSLATION BOX
+   =============================================================== */
+.translate-btn {
+  background: transparent;
+  border: 2px solid var(--primary);
+  border-radius: 30px;
+  padding: 6px 18px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  color: var(--primary);
+  transition: all 0.25s ease;
+  margin-bottom: 6px;
+}
+.translate-btn:hover {
+  background: var(--primary);
+  color: #fff;
+}
+.translation-box {
+  background: var(--bg-card);
+  border-left: 3px solid var(--primary);
+  padding: 12px 16px;
+  border-radius: 12px;
+  width: 100%;
+  font-size: 0.9rem;
+  text-align: left;
+  opacity: 0.9;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+.translation-label {
+  font-weight: 600;
+  display: block;
+  margin-bottom: 4px;
+}
+
+/* ===============================================================
+   10. FOOTER
+   =============================================================== */
+.demo-note {
+  margin-top: 48px;
+  max-width: 520px;
+  margin-inline: auto;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--text);
+  opacity: 0.75;
+  text-align: center;
+}
+
+/* ===============================================================
+   11. RESPONSIVE
+   =============================================================== */
+@media (max-width: 480px) {
+  .header { font-size: 1.9rem; }
+  .input-row, .expert-card, .translation-box {
+    width: 95%;
+  }
+  .toggle-mode {
+    position: static;
+    margin-bottom: 16px;
+  }
+}
+
+.history-details {
+  margin-bottom: 10px;
+}
+
+.history-summary-button {
+  cursor: pointer;
+  color: var(--primary);
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  list-style: none;
+}
+
+.history-summary-button::-webkit-details-marker {
+  display: none;
+}
+
+.history-details[open] .arrow-symbol {
+  transform: rotate(90deg);
+}
+
+.arrow-symbol {
+  transition: transform 0.2s ease;
+  font-weight: normal;
+  font-size: 1rem;
+  color: var(--primary);
+}
+
+.history-content {
+  background-color: var(--bg-card);
+  padding: 12px;
+  border-radius: 8px;
+  margin-top: 10px;
+  padding-left: 14px;
+  color: var(--text);
+}
+
+.history-text {
+  font-weight: normal !important;
+  margin: 0;
+  color: #1e293b;
+}
+
+/* ===============================================================
+   X. PAGE-CONTENT
+   =============================================================== */
+.page-content {
+  width: 100%;
+  max-width: 900px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.page-content .input-row,
+.page-content .chat {
+  width: 100%;
+}
+
+.page-content .bubble {
+  max-width: 100%;
+}
+
+@media (max-width: 480px) {
+  .page-content { width: 95%; }
+}
+
+.input-button-group {
+  justify-content: center !important;
+}
+
+.input-form {
+  margin-top: 20px;
+}
+
+.input-select-wrapper {
+  justify-content: center;
+}
+
+.input-select {
+  width: 320px;
+  padding: 14px 20px;
+  font-size: 1rem;
+  border-radius: 30px;
+  border: none;
+  outline: none;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  background: white;
+}
+
+.page-header {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 20px auto;
+}
+
+.page-header .subtitle {
+  text-align: center !important;
+  margin: 0 auto !important;
+  display: block;
+  font-size: 1rem;
+  line-height: 1.5;
+  max-width: 460px;
+  white-space: normal;
+  word-wrap: break-word;
+}
+
+
+.left-aligned-bubble {
+  align-self: flex-start !important;
+}
+
+.page-content .input-button-group {
+  justify-content: center !important;
+}
+
+.page-content .input-form {
+  margin-top: 8px;
+}
+
+.page-content .input-select-wrapper {
+  justify-content: center;
+}
+
+.page-content .input-select {
+  width: 320px;
+  padding: 14px 20px;
+  font-size: 1rem;
+  border-radius: 30px;
+  border: none;
+  outline: none;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  background: white;
+}
+
+.disclaimer-text {
+  margin-top: 40px;
+  max-width: 600px;
+  margin-inline: auto;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--text);
+  opacity: 0.75;
+  text-align: center;
+}
+

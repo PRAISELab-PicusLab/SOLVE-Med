@@ -1,0 +1,23 @@
+# Config file for multilabel classifier
+model_name: distilbert-base-multilingual-cased
+num_labels: 10
+
+data:
+  root_dir: /path/to/dataset    # override via CLI --data.root_dir
+  train_csv: train.csv
+  val_csv: validation.csv
+  test_csv: test.csv
+  text_column: question_text
+  label_column: macro-category
+
+training:
+  learning_rate: 2e-5
+  weight_decay: 0.01
+  batch_size: 2               
+  gradient_accum_steps: 4
+  num_epochs: 50
+  lr_scheduler: linear
+  alpha: 0.7                  # focal-loss α
+  gamma: 1.5                  # focal-loss γ
+  seed: 3407
+  output_dir: ./outputs/distilbert_multilingual

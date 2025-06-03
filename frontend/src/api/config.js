@@ -1,0 +1,1 @@
+export const BASE_URL = "https://a84c-34-19-105-51.ngrok-free.app";

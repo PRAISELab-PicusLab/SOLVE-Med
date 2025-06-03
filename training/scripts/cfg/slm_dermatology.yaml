@@ -1,0 +1,34 @@
+# Example config for fine-tuning the Dermatology SLM
+base_model: unsloth/Llama-3.2-1B-Instruct-bnb-4bit
+token: "<YOUR_HF_TOKEN>"
+
+prompt:
+  template: |
+    Below is an instruction that describes a task, paired with an input that provides further context. Write a response that appropriately completes the request.
+
+    ### Instruction:
+    You are a doctor specializing in 'Dermatology, Allergies, and Aesthetics', and you have to answer the questions that the patient asks you
+
+    ### Input:
+    {question}
+
+    ### Response:
+    {answer}
+  eos: "<|end_of_text|>"        # will be taken from tokenizer if blank
+
+data:
+  root_dir: /data/dermatology
+  train_csv: train.csv
+  val_csv:   validation.csv
+  text_column: question_text
+  answer_column: answer_text
+
+train_args:
+  batch_size: 2
+  gradient_accum_steps: 4
+  num_epochs: 6
+  learning_rate: 7e-5
+  weight_decay: 0.01
+  lr_scheduler: linear
+  seed: 3407
+  output_dir: outputs/slm_dermatology

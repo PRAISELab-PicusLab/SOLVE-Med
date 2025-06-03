@@ -1,0 +1,62 @@
+/* ---------- Sidebar & Hamburger ---------- */
+.hamburger{
+    position:fixed;
+    top:20px;
+    left:20px;
+    z-index:1001;
+    background:transparent;
+    border:none;
+    font-size:1.8rem;
+    cursor:pointer;
+    color:var(--text);
+  }
+  
+  .sidebar{
+    position:fixed;
+    top:0; left:-240px;
+    width:220px; height:100%;
+    background:var(--bg-card);
+    box-shadow:2px 0 8px rgba(0,0,0,.25);
+    padding:60px 20px 20px;
+    transition:left .3s ease;
+    z-index:1002;
+    display:flex; flex-direction:column;
+  }
+  
+  .sidebar.open{ left:0; }
+  
+  .sidebar .close-btn{
+    position:absolute; top:18px; right:18px;
+    background:none; border:none;
+    font-size:1.4rem; cursor:pointer;
+    color:var(--text);
+  }
+  
+  .sidebar ul{
+    list-style:none; padding:0; margin:0;
+    display:flex; flex-direction:column; gap:24px;
+  }
+  
+  .sidebar li a{
+    text-decoration:none;
+    font-weight:600;
+    color:var(--text);
+  }
+  
+  .sidebar li.active a{ color:var(--primary); }
+  
+  .overlay{
+    position:fixed; inset:0;
+    background:rgba(0,0,0,.35);
+    opacity:0; pointer-events:none;
+    transition:opacity .3s ease;
+    z-index:1000;
+  }
+  .overlay.show{
+    opacity:1; pointer-events:auto;
+  }
+  
+  select.input-field.wide{
+    width:85%;
+    max-width:500px;
+  }

@@ -1,0 +1,15 @@
+Cardiology:
+  id: 0
+  label_en: "❤️ Cardiology & Hematology"
+  description:
+    en: "Cardiology, Circulatory System, and Hematology"
+    it: "Cardiologia, Sistema Circolatorio ed Ematologia"
+  slm_path: "/path/to/Cardiologia/best_model"
+
+Dermatology:
+  id: 1
+  label_en: "🌸 Dermatology & Aesthetics"
+  description:
+    en: "Dermatology, Allergies, and Aesthetics"
+    it: "Dermatologia, Allergie e Estetica"
+  slm_path: "/path/to/Dermatologia/best_model"

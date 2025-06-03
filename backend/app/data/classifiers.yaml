@@ -1,0 +1,11 @@
+distilbert_FL_top2:
+  path: "/ABSOLUTE/or/relative/checkpoint-x"
+  mode: "top"
+  n: 2
+  threshold: null
+
+distilbert_threshold_50:
+  path: "/ABSOLUTE/or/relative/checkpoint-x"
+  mode: "threshold"
+  threshold: 0.50
+  n: null

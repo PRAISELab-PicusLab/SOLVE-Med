@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.py[cod]
+*.log
+.venv/
+.env
+
+# Models & checkpoints
+models/**
+!models/README.md
+
+# IDE / OS
+.vscode/
+.DS_Store
